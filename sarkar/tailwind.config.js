@@ -1,1 +1,0 @@
-export default {content:['./index.html','./src/**/*.{js,jsx}'],theme:{extend:{keyframes:{fade:{from:{opacity:0,transform:'translateX(24px)'},to:{opacity:1,transform:'none'}}},colors:{gold:{DEFAULT:'#BFA066',light:'#D9BF8A'},ink:'#030303'},fontFamily:{display:['"Bebas Neue"','sans-serif'],body:['Outfit','sans-serif']}}}}
