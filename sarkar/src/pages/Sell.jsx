@@ -1,0 +1,12 @@
+import {useState} from 'react';import {supabase,uploadImages} from '../lib/supabase.js';
+export default function Sell(){const [f,setF]=useState({name:'',phone:'',brand:'',model:'',mfg_year:'',km:'',expected_price:'',description:''}),[files,setFiles]=useState([]),[busy,setBusy]=useState(false),[msg,setMsg]=useState(''),[ok,setOk]=useState(false);
+const set=k=>e=>setF({...f,[k]:e.target.value});
+async function submit(e){e.preventDefault();setBusy(true);setMsg('');try{const images=await uploadImages(files,'sell');
+const n=k=>f[k]?+f[k]:null;const {error}=await supabase.from('sell_requests').insert({...f,mfg_year:n('mfg_year'),km:n('km'),expected_price:n('expected_price'),images});if(error)throw error;setOk(true)}catch(x){setMsg('Submission failed. Check your details and photos (JPG/PNG) and try again.')}setBusy(false)}
+if(ok)return <p className="p-10 text-center text-gold text-xl">Thanks! We have your details and will call you with an offer.</p>;
+return(<main className="max-w-xl mx-auto px-4 py-10"><h1 className="font-display text-5xl text-gold">Sell your bike</h1><p className="text-neutral-400 mb-6">Share the details and photos. We will call you with a fair offer.</p>
+<form onSubmit={submit} className="space-y-3"><input required className="input" placeholder="Your name" value={f.name} onChange={set('name')}/><input required className="input" placeholder="Mobile number" inputMode="tel" value={f.phone} onChange={set('phone')}/>
+<div className="grid grid-cols-2 gap-3"><input required className="input" placeholder="Brand" value={f.brand} onChange={set('brand')}/><input required className="input" placeholder="Model" value={f.model} onChange={set('model')}/><input className="input" type="number" placeholder="Manufacturing year" value={f.mfg_year} onChange={set('mfg_year')}/><input className="input" type="number" placeholder="Kilometres driven" value={f.km} onChange={set('km')}/></div>
+<input className="input" type="number" placeholder="Expected price ₹" value={f.expected_price} onChange={set('expected_price')}/><textarea className="input" rows="4" placeholder="Bike description" value={f.description} onChange={set('description')}/>
+<label className="block text-sm text-neutral-400">Photos (select several)<input type="file" accept="image/*" multiple className="block mt-1" onChange={e=>setFiles([...e.target.files])}/></label>
+<button disabled={busy} className="btn">{busy?'Submitting…':'Submit bike'}</button>{msg&&<p className="text-red-400 text-sm">{msg}</p>}</form></main>)}

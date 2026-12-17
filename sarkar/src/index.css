@@ -1,0 +1,9 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ink text-white font-body;background-image:radial-gradient(circle at 10% 0%,#1a1a1a,transparent 40%),radial-gradient(circle at 100% 100%,#1c1608,transparent 40%)}
+.frame{background:linear-gradient(135deg,#0a0a0a,#000)}
+.pill{@apply inline-flex items-center gap-3 font-display text-lg tracking-wide border border-gold rounded-full pl-6 pr-5 py-2 hover:bg-gold hover:text-black transition}
+h1,h2,h3.font-display{letter-spacing:.02em}
+.input{@apply w-full bg-neutral-900 border border-neutral-700 rounded px-3 py-2 focus:border-gold outline-none}
+.btn{@apply inline-block px-5 py-2.5 rounded font-semibold transition bg-gold text-black hover:bg-gold-light disabled:opacity-50}
+.btn-o{@apply inline-block px-5 py-2.5 rounded font-semibold border border-gold text-gold hover:bg-gold hover:text-black transition}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
