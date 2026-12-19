@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F5E1A4"/><stop offset=".45" stop-color="#BFA066"/><stop offset="1" stop-color="#7A5C25"/>
+</linearGradient>
+<radialGradient id="bg" cx=".5" cy=".35" r=".7">
+<stop offset="0" stop-color="#1c1c1c"/><stop offset="1" stop-color="#000"/>
+</radialGradient>
+</defs>
+<circle cx="100" cy="100" r="98" fill="url(#g)"/>
+<circle cx="100" cy="100" r="92" fill="url(#bg)"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="url(#g)" stroke-width="1.5" stroke-dasharray="2 4"/>
+<g fill="none" stroke="url(#g)" stroke-width="4">
+<circle cx="100" cy="112" r="34"/>
+<circle cx="100" cy="112" r="6" fill="url(#g)"/>
+<path d="M100 112 L100 78 M100 112 L127 128 M100 112 L73 128"/>
+</g>
+<path d="M58 62 Q100 36 142 62" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+<text x="100" y="168" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="22" letter-spacing="5" fill="url(#g)">SVB</text>
+</svg>
