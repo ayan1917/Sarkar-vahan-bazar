@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.sarkar_vahan_bazar.twa",
+        "sha256_cert_fingerprints": ["35:15:E5:D3:0E:96:BB:3F:08:33:A3:A0:E4:20:34:24:EF:A4:D8:49:F2:5C:E1:C1:60:E8:33:14:64:75:FA:68"]
+      }
+    }]
